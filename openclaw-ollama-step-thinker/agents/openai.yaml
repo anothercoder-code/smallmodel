@@ -1,0 +1,33 @@
+# Agent config for OpenClaw + Ollama native API (no /v1 path).
+provider: ollama
+base_url: http://localhost:11434
+model: qwen3.5:35b
+
+runtime:
+  step_mode: strict
+  max_tool_rounds: 12
+  allow_direct_answer: true
+
+tool_calling:
+  mode: xml_tag
+  tag_name: tool_call
+  enforce_single_tool_call: true
+  keep_first_when_multiple: true
+  call_repair_on_parse_error: true
+  repair_script: scripts/repair_toolcall.py
+  regenerate_on_repair_failure: true
+
+context:
+  max_recent_thoughts: 3
+  keep_tool_result: 2
+  summarize_older_results: true
+
+prompts:
+  templates_file: references/prompt-templates.md
+  pre_think_template: pre-think
+  post_think_template: post-think
+  regenerate_template: regenerate-single-tool-call
+
+output:
+  language: zh-CN
+  locale_hint: 简体中文
